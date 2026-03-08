@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>حجز إقامة</title>
+
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<style>
+
+body{
+background:#f4f6f8;
+font-family:Arial;
+}
+
+header{
+background:#2f6f4e;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+section{
+padding:40px;
+display:flex;
+justify-content:center;
+}
+
+form{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+width:400px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+input,select,textarea{
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:16px;
+}
+
+button{
+background:#ffb703;
+border:none;
+padding:12px;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#fca311;
+}
+
+footer{
+margin-top:40px;
+background:#222;
+color:#ddd;
+text-align:center;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>حجز إقامة للكلب</h1>
+
+</header>
+
+
+
+<section>
+
+<form onsubmit="return sendWhatsApp()">
+
+<input id="name" type="text" placeholder="الاسم الكامل" required>
+
+<input id="phone" type="tel" placeholder="رقم الهاتف" required>
+
+<select id="package" required>
+
+<option value="">اختر الحزمة</option>
+
+<option value="يومية">الحزمة اليومية</option>
+
+<option value="أسبوعية">الحزمة الأسبوعية</option>
+
+<option value="شهرية">الحزمة الشهرية</option>
+
+</select>
+
+<input id="date" type="date" required>
+
+<textarea id="notes" placeholder="ملاحظات إضافية"></textarea>
+
+<button type="submit">إرسال الحجز</button>
+
+</form>
+
+</section>
+
+
+
+<footer>
+
+<p>© Loving Homes Dog Hotel</p>
+
+</footer>
+
+
+
+<script>
+
+function sendWhatsApp(){
+
+let name = document.getElementById("name").value;
+
+let phone = document.getElementById("phone").value;
+
+let pack = document.getElementById("package").value;
+
+let date = document.getElementById("date").value;
+
+let notes = document.getElementById("notes").value;
+
+
+
+let message =
+"طلب حجز جديد في فندق الكلاب 🐶%0A%0A" +
+"الاسم: " + name + "%0A" +
+"الهاتف: " + phone + "%0A" +
+"الحزمة: " + pack + "%0A" +
+"التاريخ: " + date + "%0A" +
+"ملاحظات: " + notes;
+
+
+
+let url =
+"https://wa.me/962792879719?text=" + message;
+
+
+
+window.open(url, "_blank");
+
+return false;
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>
